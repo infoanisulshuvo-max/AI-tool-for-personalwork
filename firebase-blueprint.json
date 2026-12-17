@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile and role status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Server-verified administrator privilege record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "grantedAt"]
+    },
+    "SavedDocument": {
+      "title": "SavedDocument",
+      "description": "User-saved AI generated and edited content document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 100000 },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "toolName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "language": { "type": "string", "enum": ["English", "Bengali", "Arabic"] },
+        "tone": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "wordCount": { "type": "integer" },
+        "charCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "toolId", "toolName", "category", "language", "tone", "wordCount", "charCount", "createdAt", "updatedAt"]
+    },
+    "GenerationHistory": {
+      "title": "GenerationHistory",
+      "description": "Record of an AI content generation run.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "toolName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "promptSummary": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "outputPreview": { "type": "string", "maxLength": 1000 },
+        "fullOutput": { "type": "string", "maxLength": 100000 },
+        "language": { "type": "string", "enum": ["English", "Bengali", "Arabic"] },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "wordCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "toolId", "toolName", "category", "promptSummary", "outputPreview", "fullOutput", "language", "model", "wordCount", "createdAt"]
+    },
+    "ContentTemplate": {
+      "title": "ContentTemplate",
+      "description": "Reusable prompt and writing template (system-public or user-private).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isPublic": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "description": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "promptTemplate": { "type": "string", "minLength": 1, "maxLength": 10000 },
+        "defaultTone": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "defaultLanguage": { "type": "string", "enum": ["English", "Bengali", "Arabic"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "isPublic", "title", "description", "category", "toolId", "promptTemplate", "defaultTone", "defaultLanguage", "createdAt", "updatedAt"]
+    },
+    "PromptLibraryItem": {
+      "title": "PromptLibraryItem",
+      "description": "Saved AI prompt created in the Prompt Generator.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "promptText": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "language": { "type": "string", "enum": ["English", "Bengali", "Arabic"] },
+        "tone": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "platform", "topic", "promptText", "language", "tone", "createdAt", "updatedAt"]
+    },
+    "UserPreference": {
+      "title": "UserPreference",
+      "description": "User workspace preferences for language, tone, length, theme, and notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Bengali", "Arabic"] },
+        "defaultTone": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "defaultLength": { "type": "string", "enum": ["Short", "Medium", "Long"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "emailNotifications": { "type": "boolean" },
+        "productUpdates": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "preferredLanguage", "defaultTone", "defaultLength", "theme", "emailNotifications", "productUpdates", "updatedAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Platform announcements and user activity notifications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["announcement", "system", "activity"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "message", "type", "read", "createdAt"]
+    },
+    "AdminSetting": {
+      "title": "AdminSetting",
+      "description": "Global platform configuration managed by administrators.",
+      "type": "object",
+      "properties": {
+        "defaultModel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "appName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "announcementBanner": { "type": "string", "maxLength": 500 },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["defaultModel", "appName", "announcementBanner", "maintenanceMode", "updatedBy", "updatedAt"]
+    },
+    "CustomToolConfig": {
+      "title": "CustomToolConfig",
+      "description": "Admin-managed AI tool configuration or custom tool definition.",
+      "type": "object",
+      "properties": {
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "systemPrompt": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "enabled": { "type": "boolean" },
+        "isCustom": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["toolId", "name", "description", "category", "systemPrompt", "enabled", "isCustom", "updatedAt"]
+    },
+    "ErrorLogEntry": {
+      "title": "ErrorLogEntry",
+      "description": "AI generation or application error log for admin diagnostics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toolId": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "errorMessage": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "severity": { "type": "string", "enum": ["warning", "error"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "toolId", "errorMessage", "severity", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile records with PII isolated to owner and admins."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Trusted admin role directory."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/SavedDocument" },
+      "description": "Private user-saved documents."
+    },
+    "/generation_history/{historyId}": {
+      "schema": { "$ref": "#/entities/GenerationHistory" },
+      "description": "Private user AI generation history."
+    },
+    "/templates/{templateId}": {
+      "schema": { "$ref": "#/entities/ContentTemplate" },
+      "description": "System-public and user-private writing templates."
+    },
+    "/prompt_library/{promptId}": {
+      "schema": { "$ref": "#/entities/PromptLibraryItem" },
+      "description": "Private saved prompts per user."
+    },
+    "/user_preferences/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreference" },
+      "description": "Per-user workspace preferences."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User notifications and admin announcements."
+    },
+    "/admin_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/AdminSetting" },
+      "description": "Global platform configuration managed by admins."
+    },
+    "/custom_tools/{toolId}": {
+      "schema": { "$ref": "#/entities/CustomToolConfig" },
+      "description": "Admin-managed tool overrides and custom tools."
+    },
+    "/error_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ErrorLogEntry" },
+      "description": "Application error logs readable only by admins."
+    }
+  }
+}

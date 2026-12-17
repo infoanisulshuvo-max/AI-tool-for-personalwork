@@ -1,0 +1,8 @@
+{
+  "name": "Rajshahi AI 3rd Batch Content Writer",
+  "description": "All-in-one AI content writing, SEO, social media, digital marketing, business, productivity, prompt engineering, and video script platform supporting English, Bengali, and Arabic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
