@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { NextFunction, Request, Response } from 'express';
 import { getApp, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
@@ -7,16 +8,22 @@ import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 const ADMIN_BOOTSTRAP_EMAIL = 'info.anisulshuvo@gmail.com';
 
 function loadFirebaseProjectId(): string | undefined {
-  try {
-    const configPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
-    if (fs.existsSync(configPath)) {
-      const raw = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as { projectId?: string };
-      if (raw.projectId && raw.projectId !== 'remixed-project-id') {
-        return raw.projectId;
+  const candidatePaths = [
+    path.resolve(process.cwd(), 'firebase-applet-config.json'),
+    fileURLToPath(new URL('../../firebase-applet-config.json', import.meta.url)),
+  ];
+
+  for (const configPath of candidatePaths) {
+    try {
+      if (fs.existsSync(configPath)) {
+        const raw = JSON.parse(fs.readFileSync(configPath, 'utf-8')) as { projectId?: string };
+        if (raw.projectId && raw.projectId !== 'remixed-project-id') {
+          return raw.projectId;
+        }
       }
+    } catch {
+      // Try next candidate path
     }
-  } catch {
-    // Fallback to environment project ID if config file cannot be read
   }
   return process.env.GOOGLE_CLOUD_PROJECT || process.env.FIREBASE_PROJECT_ID;
 }

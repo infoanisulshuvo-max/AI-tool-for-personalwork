@@ -2,25 +2,12 @@ import 'dotenv/config';
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
-import { aiRouter } from './server/routes/aiRoutes.ts';
+import { createApiApp } from './server/app.ts';
 
 async function createServer() {
-  const app = express();
+  const app = createApiApp();
   const port = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === 'production';
-
-  app.set('trust proxy', 1);
-  app.use(express.json({ limit: '1mb' }));
-
-  app.get('/api/health', (_req, res) => {
-    res.json({
-      ok: true,
-      app: 'Rajshahi AI 3rd Batch Content Writer',
-      geminiConfigured: Boolean(process.env.GEMINI_API_KEY),
-    });
-  });
-
-  app.use('/api/ai', aiRouter);
 
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
